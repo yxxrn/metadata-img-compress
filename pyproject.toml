@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "imgcompress"
+version = "0.1.0"
+description = "A local CLI for verified image compression"
+requires-python = ">=3.11"
+dependencies = [
+    "Pillow>=10.0",
+    "numpy>=1.24,<3",
+    "onnxruntime==1.24.4",
+    "rapidocr_onnxruntime==1.4.4",
+    "tzdata>=2025.2",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+build = ["PyInstaller>=6.0"]
+
+[project.scripts]
+imgcompress = "imgcompress.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
